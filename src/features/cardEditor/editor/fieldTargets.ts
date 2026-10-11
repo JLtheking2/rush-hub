@@ -43,6 +43,7 @@ const fieldTargets: Record<CardField, FieldTarget> = {
   effect: { accordion: 'textForm', selector: '#effect-input', kind: 'text' },
   serial: { accordion: 'infoForm', selector: '#serial-input', kind: 'text' },
   setId: { accordion: 'infoForm', selector: '#setId-input', kind: 'text' },
+  errata: { accordion: 'infoForm', selector: '#errata-input', kind: 'text' },
 };
 
 /** MUI's Accordion collapse transition */

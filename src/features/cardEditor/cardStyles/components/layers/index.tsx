@@ -8,12 +8,12 @@ import {
   starIcons,
   templates,
 } from '@cardEditor/card/templates';
-import { formatSetId } from '@cardEditor/card/defaults';
 import { useRushCardStore } from '@cardEditor/card/store';
 import CroppedImg from '@components/CroppedImg';
 import useFontsReady from '@hooks/useFontsReady';
 import withBasePath from '@utils/withBasePath';
 import { FC, useMemo } from 'react';
+import { useInlineEditStore } from '../../inlineEditStore';
 import * as layout from '../../layout';
 import { useInlineField, useStepper } from './useInlineField';
 import { measureWidth } from '../../utils/measureText';
@@ -268,13 +268,48 @@ export const StatsLayer: FC = () => {
   );
 };
 
+/**
+ * The footer's right-aligned `setId/E<n>` is two boxes: the Set ID, and the
+ * errata suffix at its right end. The suffix shows while errata > 0 (or while
+ * it is being edited, so the editor can't vanish at 0).
+ */
+export const useSetIdGeometry = () => {
+  const errata = useRushCardStore(state => state.card.errata);
+  const editingErrata = useInlineEditStore(state => state.editing === 'errata');
+  const fontsReady = useFontsReady();
+  const { at, size, family } = layout.setId;
+  const suffix = errata > 0 || editingErrata ? `/E${errata}` : '';
+
+  const suffixWidth = useMemo(
+    () =>
+      fontsReady && suffix
+        ? Math.min(Math.ceil(measureWidth(suffix, { family }, size)), at[2])
+        : 0,
+    [fontsReady, suffix, family, size, at],
+  );
+
+  const [x, y, w, h] = at;
+  const errataRect: layout.Rect = [x + w - suffixWidth, y, suffixWidth, h];
+  const setIdRect: layout.Rect = [x, y, w - suffixWidth, h];
+  return { suffix, setIdRect, errataRect };
+};
+
 export const FooterLayer: FC = () => {
   const { serial, setId, errata } = useRushCardStore(state => state.card);
   const setCard = useRushCardStore(state => state.setCard);
+  const { suffix, setIdRect, errataRect } = useSetIdGeometry();
   const serialField = useInlineField('serial', serial, v =>
     setCard({ serial: v }),
   );
+  const setErrata = (v: string) =>
+    setCard({ errata: parseInt(v.replace(/\D/g, ''), 10) || 0 });
   const setIdField = useInlineField('setId', setId, v => setCard({ setId: v }));
+  const errataField = useInlineField('errata', String(errata), setErrata);
+  // Arrows / wheel step the errata from either editor
+  const stepper = useStepper(String(errata), setErrata, {
+    step: 1,
+    modifiers: false,
+  });
   return (
     <>
       <FitText
@@ -290,15 +325,30 @@ export const FooterLayer: FC = () => {
       <FitText
         mode="line"
         align="right"
-        // Raw value while typing on the card, so `/E<n>` never lands in setId
-        text={setIdField.editing ? setId : formatSetId(setId, errata)}
+        text={setId}
         color="#fff"
         size={layout.setId.size}
         family={layout.setId.family}
-        at={layout.setId.at}
+        at={setIdRect}
         dy={layout.setId.dy}
         {...setIdField}
+        {...stepper}
       />
+      {suffix && (
+        <FitText
+          mode="line"
+          align="right"
+          text={suffix}
+          color="#fff"
+          size={layout.setId.size}
+          family={layout.setId.family}
+          at={errataRect}
+          dy={layout.setId.dy}
+          inputMode="numeric"
+          {...errataField}
+          {...stepper}
+        />
+      )}
     </>
   );
 };

@@ -13,7 +13,8 @@ export type CardField =
   | 'typeLine'
   | 'effect'
   | 'serial'
-  | 'setId';
+  | 'setId'
+  | 'errata';
 
 interface InlineEditStore {
   /** The text region currently being typed into on the card */

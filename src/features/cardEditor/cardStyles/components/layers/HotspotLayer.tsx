@@ -7,7 +7,7 @@ import { FC } from 'react';
 import { CardField, useInlineEditStore } from '../../inlineEditStore';
 import * as layout from '../../layout';
 import CardBox from '../atoms/CardBox';
-import { useTypeLineGeometry } from '.';
+import { useSetIdGeometry, useTypeLineGeometry } from '.';
 
 /** Text regions edited on the card itself */
 const textFields: ReadonlySet<CardField> = new Set<CardField>([
@@ -19,6 +19,7 @@ const textFields: ReadonlySet<CardField> = new Set<CardField>([
   'effect',
   'serial',
   'setId',
+  'errata',
 ]);
 
 /** FitText offsets its box by `dy`; hotspots must sit on the drawn text */
@@ -99,6 +100,7 @@ export const HotspotLayer: FC = () => {
   );
   const { spec, showIcon, textWidth } = useTypeLineGeometry();
   const typeLineRect = textRect(spec, 22);
+  const { suffix, setIdRect, errataRect } = useSetIdGeometry();
 
   return (
     <>
@@ -134,7 +136,18 @@ export const HotspotLayer: FC = () => {
       )}
       <Hotspot field="effect" at={textRect(layout.effect)} label="Effect" />
       <Hotspot field="serial" at={textRect(layout.serial)} label="Set name" />
-      <Hotspot field="setId" at={textRect(layout.setId)} label="Set ID" />
+      <Hotspot
+        field="setId"
+        at={textRect({ ...layout.setId, at: setIdRect })}
+        label="Set ID · Scroll while editing: errata version"
+      />
+      {suffix && (
+        <Hotspot
+          field="errata"
+          at={textRect({ ...layout.setId, at: errataRect })}
+          label="Errata version · Scroll to change"
+        />
+      )}
       {spellTrap && showIcon && (
         <Hotspot
           field="stIcon"

@@ -50,7 +50,7 @@ The preview is linked to the form. `HotspotLayer` draws transparent `CardBox` cl
 | Effect | 30, 466, 360, 103 | Matrix Book 18 px, justified, shrinks to fit, `dy` 1. Normal template: Amiri italic, `dy` 5 |
 | ATK / DEF | 146, 411, 75, 30 / 276, 411, 75, 30 | Eurostile 19.25 px bold, right-aligned, white, 3 px black stroke, `dy` 4.5 |
 | Serial | 23, 577, 133, 16 | Stone Serif 12 px, white, `dy` 2 |
-| Set ID | 264, 576, 131, 16 | Stone Serif 12 px, white, right-aligned, `dy` 2. Draws `formatSetId(setId, errata)` (`M-110/E1`); while inline-editing it shows the raw `setId` |
+| Set ID | 264, 576, 131, 16 | Stone Serif 12 px, white, right-aligned, `dy` 2. Drawn as two right-aligned boxes split by `useSetIdGeometry()` (`layers/index.tsx`): the Set ID, and the `/E<n>` suffix at the right end (shown while errata > 0, or while it is being edited). Each is its own inline field (`setId`, `errata`); ↑/↓ and the wheel step the errata (min 0) from **either** editor, which is how errata goes 0 → 1 from the card. Typing in the `/E<n>` editor keeps only its digits. `formatSetId` is the plain-text form, used by the Set Browser |
 
 Rush cards have no copyright line, no rarity and no art foil; the only foil-like treatment is the Extra deck's rainbow border.
 
