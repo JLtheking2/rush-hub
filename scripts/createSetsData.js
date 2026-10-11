@@ -127,6 +127,10 @@ const readCardInfo = async jsonPath => {
         Number.isInteger(card.quantity) && card.quantity >= 1
           ? card.quantity
           : 1,
+      // Only present for errata cards, so other manifests stay unchanged
+      ...(Number.isInteger(card.errata) && card.errata >= 1
+        ? { errata: card.errata }
+        : {}),
     };
   } catch {
     return null;
@@ -408,6 +412,7 @@ const readPublicSets = async () => {
         number: info.number,
         name: info.name,
         quantity: info.quantity,
+        ...(info.errata ? { errata: info.errata } : {}),
         thumb: hasThumb ? `${base}/${THUMB_DIRNAME}/${slug}.webp` : full,
         full,
       });
@@ -483,6 +488,8 @@ export interface SetCard {
   name: string;
   /** Copies in the set; print sheets repeat the card this many times */
   quantity: number;
+  /** Errata version; absent = none */
+  errata?: number;
   thumb: string;
   full: string;
 }

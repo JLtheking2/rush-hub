@@ -8,8 +8,11 @@ import {
 import { parseRushCard } from './validate';
 import { RushCard, Template } from './types';
 
-export const serializeCard = (card: RushCard): string =>
-  JSON.stringify(card, null, 2);
+/** `errata` is left out when 0, so cards without errata serialise as before */
+export const serializeCard = (card: RushCard): string => {
+  const { errata, ...rest } = card;
+  return JSON.stringify(errata ? card : rest, null, 2);
+};
 
 export type ApplyResult = { ok: true } | { ok: false; error: string };
 

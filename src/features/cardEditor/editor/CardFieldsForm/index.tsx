@@ -98,6 +98,17 @@ const CardFieldsForm: FC = () => {
           onChange={setId => setCard({ setId })}
         />
         <NumberInput
+          label="Errata Version"
+          slug="errata"
+          min={0}
+          value={card.errata}
+          onChange={errata =>
+            setCard({
+              errata: errata === '' ? 0 : Math.max(0, Math.round(errata)),
+            })
+          }
+        />
+        <NumberInput
           label="Set Quantity"
           slug="quantity"
           min={1}

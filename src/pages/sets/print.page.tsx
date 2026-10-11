@@ -52,14 +52,24 @@ const Print: FC = () => {
     return list;
   }, [router.query.cards]);
 
+  // ?errata=<n> limits a set to that errata wave; absent = every card.
+  const errataFilter = useMemo(() => {
+    const raw = Array.isArray(router.query.errata)
+      ? router.query.errata[0]
+      : router.query.errata;
+    return raw && /^[1-9]\d*$/.test(raw) ? Number(raw) : null;
+  }, [router.query.errata]);
+
   // A set prints each card as many times as its quantity.
   const printCards = useMemo<SetCard[] | undefined>(
     () =>
       customCards ??
-      selectedSet?.cards.flatMap(card =>
-        Array.from({ length: card.quantity }, () => card),
-      ),
-    [customCards, selectedSet],
+      selectedSet?.cards
+        .filter(
+          card => errataFilter === null || (card.errata ?? 0) === errataFilter,
+        )
+        .flatMap(card => Array.from({ length: card.quantity }, () => card)),
+    [customCards, selectedSet, errataFilter],
   );
 
   const sheets = useMemo<SetCard[][]>(() => {
@@ -98,7 +108,12 @@ const Print: FC = () => {
         <NextLink
           href={{
             pathname: Routes.Sets,
-            query: selectedSet ? { set: selectedSet.id } : {},
+            query: selectedSet
+              ? {
+                  set: selectedSet.id,
+                  ...(errataFilter !== null && { errata: errataFilter }),
+                }
+              : {},
           }}
           passHref
         >
@@ -122,9 +137,11 @@ const Print: FC = () => {
           Print
         </Button>
         <Typography variant="caption" color="text.secondary">
-          {customCards ? 'Custom sheet' : selectedSet?.displayName} ·{' '}
-          {printCards?.length ?? 0} cards · {sheets.length}{' '}
-          {sheets.length === 1 ? 'sheet' : 'sheets'}
+          {customCards ? 'Custom sheet' : selectedSet?.displayName}
+          {!customCards &&
+            errataFilter !== null &&
+            ` · E${errataFilter}`} · {printCards?.length ?? 0} cards ·{' '}
+          {sheets.length} {sheets.length === 1 ? 'sheet' : 'sheets'}
         </Typography>
       </PrintToolbar>
       {sheets.map((sheetCards, sheetIndex) => (

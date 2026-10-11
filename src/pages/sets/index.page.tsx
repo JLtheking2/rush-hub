@@ -1,7 +1,13 @@
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
-import { Box, Button, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from '@mui/material';
 import {
   ArrowBack as ArrowBackIcon,
   Print as PrintIcon,
@@ -26,9 +32,36 @@ const Sets: FC = () => {
     [selectedSetId],
   );
 
-  const totalCopies = useMemo(
-    () => selectedSet?.cards.reduce((sum, card) => sum + card.quantity, 0) ?? 0,
+  // Errata filter: null = every card, errata ones included
+  const errataParam = Array.isArray(router.query.errata)
+    ? router.query.errata[0]
+    : router.query.errata;
+  const errataFilter =
+    errataParam && /^[1-9]\d*$/.test(errataParam) ? Number(errataParam) : null;
+
+  const errataVersions = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          (selectedSet?.cards ?? [])
+            .map(card => card.errata ?? 0)
+            .filter(errata => errata > 0),
+        ),
+      ).sort((a, b) => a - b),
     [selectedSet],
+  );
+
+  const visibleCards = useMemo(
+    () =>
+      (selectedSet?.cards ?? []).filter(
+        card => errataFilter === null || (card.errata ?? 0) === errataFilter,
+      ),
+    [selectedSet, errataFilter],
+  );
+
+  const totalCopies = useMemo(
+    () => visibleCards.reduce((sum, card) => sum + card.quantity, 0),
+    [visibleCards],
   );
 
   // Keep the selection in the URL so a set view is linkable and the browser
@@ -57,6 +90,25 @@ const Sets: FC = () => {
     [router],
   );
 
+  const selectErrata = useCallback(
+    (errata: number | null) => {
+      if (!selectedSetId) return;
+      router.push(
+        {
+          pathname: '/sets',
+          query:
+            errata === null
+              ? { set: selectedSetId }
+              : { set: selectedSetId, errata },
+        },
+        undefined,
+        { shallow: true },
+      );
+      setViewerIndex(null);
+    },
+    [router, selectedSetId],
+  );
+
   return (
     <>
       <SEO title="Sets" description={description} />
@@ -83,7 +135,10 @@ const Sets: FC = () => {
               <NextLink
                 href={{
                   pathname: Routes.SetsPrint,
-                  query: { set: selectedSet.id },
+                  query:
+                    errataFilter === null
+                      ? { set: selectedSet.id }
+                      : { set: selectedSet.id, errata: errataFilter },
                 }}
                 passHref
               >
@@ -98,14 +153,32 @@ const Sets: FC = () => {
                 </Button>
               </NextLink>
               <Typography variant="caption" color="text.secondary">
-                {selectedSet.cards.length} cards
-                {totalCopies !== selectedSet.cards.length &&
+                {visibleCards.length} cards
+                {totalCopies !== visibleCards.length &&
                   ` · ${totalCopies} copies`}
               </Typography>
+              {errataVersions.length > 0 && (
+                <ToggleButtonGroup
+                  exclusive
+                  size="small"
+                  value={errataFilter}
+                  onChange={(_, value: number | null) => selectErrata(value)}
+                  aria-label="Errata filter"
+                >
+                  <ToggleButton value={null as unknown as number}>
+                    All
+                  </ToggleButton>
+                  {errataVersions.map(errata => (
+                    <ToggleButton key={errata} value={errata}>
+                      E{errata}
+                    </ToggleButton>
+                  ))}
+                </ToggleButtonGroup>
+              )}
             </Box>
-            <CardGrid cards={selectedSet.cards} onSelect={setViewerIndex} />
+            <CardGrid cards={visibleCards} onSelect={setViewerIndex} />
             <CardViewer
-              cards={selectedSet.cards}
+              cards={visibleCards}
               index={viewerIndex}
               onNavigate={setViewerIndex}
               onClose={() => setViewerIndex(null)}

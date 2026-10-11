@@ -19,6 +19,7 @@ Read this when working on the `RushCard` schema, validation, the Save/Load/Save-
   effect: string;           // "\n" = paragraph break
   atk: string; def: string; // strings so "?" works
   setId: string; serial: string;
+  errata: number;           // whole number >= 0, default 0; footer prints "<setId>/E<n>" when > 0. Omitted from the saved JSON when 0 (serializeCard)
   quantity: number;         // whole number >= 1, default 1 (also when missing in old files); copies in the set, never rendered
   image: { src: string; crop?: { x, y, width, height } } | null;
 }

@@ -3,6 +3,10 @@ import { RushCard, Template, schemaVersion } from './types';
 
 export const defaultTemplate: Template = 'effect';
 
+/** The Set ID as printed: `M-110` + errata 1 -> `M-110/E1` */
+export const formatSetId = (setId: string, errata: number): string =>
+  errata > 0 ? [setId, `E${errata}`].filter(Boolean).join('/') : setId;
+
 /** Builds keys in a fixed order so the serialised dirty check stays stable */
 export const getDefaultCard = (template: Template): RushCard => {
   const { defaults } = templates[template];
@@ -19,6 +23,7 @@ export const getDefaultCard = (template: Template): RushCard => {
     atk: defaults.atk,
     def: defaults.def,
     setId: '',
+    errata: 0,
     serial: '',
     quantity: 1,
     image: null,
@@ -45,6 +50,7 @@ export const switchTemplate = (card: RushCard, next: Template): RushCard => {
     deck: card.deck,
     effect: card.effect,
     setId: card.setId,
+    errata: card.errata,
     serial: card.serial,
     quantity: card.quantity,
     image: card.image,

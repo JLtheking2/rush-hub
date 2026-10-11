@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { Typography } from '@mui/material';
+import { formatSetId } from '@cardEditor/card/defaults';
 import { SetCard } from '@utils/setsData';
 import { CardGridWrapper, GridButton, Thumbnail } from '../../styles';
 
@@ -15,7 +16,7 @@ const CardGrid: FC<Props> = ({ cards, onSelect }) => (
         <GridButton type="button" onClick={() => onSelect(index)}>
           <Thumbnail src={card.thumb} alt={card.name} loading="lazy" />
           <Typography variant="caption" textAlign="center">
-            {card.number} · {card.name}
+            {formatSetId(card.number, card.errata ?? 0)} · {card.name}
             {card.quantity > 1 && ` ×${card.quantity}`}
           </Typography>
         </GridButton>

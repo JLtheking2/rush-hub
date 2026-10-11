@@ -5,6 +5,7 @@ import {
   ChevronRight as ChevronRightIcon,
   Close as CloseIcon,
 } from '@mui/icons-material';
+import { formatSetId } from '@cardEditor/card/defaults';
 import { SetCard } from '@utils/setsData';
 import { ViewerImage } from '../../styles';
 
@@ -157,7 +158,7 @@ const CardViewer: FC<Props> = ({ cards, index, onNavigate, onClose }) => {
           </Box>
 
           <Typography variant="subtitle1" textAlign="center">
-            {card.number} · {card.name}
+            {formatSetId(card.number, card.errata ?? 0)} · {card.name}
             {card.quantity > 1 && ` ×${card.quantity}`}
           </Typography>
 

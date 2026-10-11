@@ -167,7 +167,12 @@ async function renderCard(page, file) {
   const raw = fs.readFileSync(file, 'utf8');
   const card = JSON.parse(raw);
   const expectedName = typeof card.name === 'string' ? card.name.trim() : '';
-  const expectedSetId = typeof card.setId === 'string' ? card.setId.trim() : '';
+  const baseSetId = typeof card.setId === 'string' ? card.setId.trim() : '';
+  // The footer prints `<setId>/E<n>` for errata cards
+  const expectedSetId =
+    Number.isInteger(card.errata) && card.errata > 0
+      ? [baseSetId, `E${card.errata}`].filter(Boolean).join('/')
+      : baseSetId;
 
   // Load the card through the hidden fallback file input.
   const input = page.locator('input[type="file"][accept*=".json"]').first();

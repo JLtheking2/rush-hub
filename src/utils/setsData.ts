@@ -6,6 +6,8 @@ export interface SetCard {
   name: string;
   /** Copies in the set; print sheets repeat the card this many times */
   quantity: number;
+  /** Errata version; absent = none */
+  errata?: number;
   thumb: string;
   full: string;
 }

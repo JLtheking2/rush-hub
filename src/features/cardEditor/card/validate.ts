@@ -148,6 +148,13 @@ export const parseRushCard = (text: string): ParseResult => {
     }
     card.quantity = quantity;
   }
+  if (parsed.errata !== undefined) {
+    const { errata } = parsed;
+    if (typeof errata !== 'number' || !Number.isInteger(errata) || errata < 0) {
+      return bad('errata', 'expected a whole number of 0 or more');
+    }
+    card.errata = errata;
+  }
   if (parsed.image !== undefined) {
     const image = parseImage(parsed.image);
     if (image === undefined) {

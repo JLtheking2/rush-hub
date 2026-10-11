@@ -12,6 +12,7 @@ A web tool for making custom **Yu-Gi-Oh! Rush Duel** style cards, with a Set Bro
 - Save / load cards as `.json` + `.png` pairs in a working directory (File System Access API, Chromium), with ‹ › arrows to step through the loaded card's folder in Set ID order; New starts the next free Set ID in that folder
 - **Set Browser** (`/sets`): published sets, a card grid and a full-size viewer
 - **Set Quantity** (Info section): how many copies of a card the set contains (default 1, not drawn on the card). Shown as `×N` in the Set Browser.
+- **Errata Version** (Info section): default 0 (no effect). When above 0 the Set ID prints as `M-110/E1`, and the Set Browser (and its print sheets) gets an **All / E1 / E2…** filter to show or print one errata wave.
 - **Print sheets** (`/sets/print?set=<SetId>`): 3×3 cards per A4 page at 59 × 86 mm, with cut marks; each card is printed Set Quantity times. Custom sheets: `/sets/print?cards=<SetId>/<cardId>*<copies>,...` (see [`docs/set-browser.md`](docs/set-browser.md))
 
 Not supported, by design: rarity/art foils (beyond the Extra-deck rainbow border), LEGEND/MAXIMUM, non-English text. See [`docs/decisions.md`](docs/decisions.md).

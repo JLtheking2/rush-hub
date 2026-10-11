@@ -8,6 +8,7 @@ import {
   starIcons,
   templates,
 } from '@cardEditor/card/templates';
+import { formatSetId } from '@cardEditor/card/defaults';
 import { useRushCardStore } from '@cardEditor/card/store';
 import CroppedImg from '@components/CroppedImg';
 import useFontsReady from '@hooks/useFontsReady';
@@ -268,7 +269,7 @@ export const StatsLayer: FC = () => {
 };
 
 export const FooterLayer: FC = () => {
-  const { serial, setId } = useRushCardStore(state => state.card);
+  const { serial, setId, errata } = useRushCardStore(state => state.card);
   const setCard = useRushCardStore(state => state.setCard);
   const serialField = useInlineField('serial', serial, v =>
     setCard({ serial: v }),
@@ -289,7 +290,8 @@ export const FooterLayer: FC = () => {
       <FitText
         mode="line"
         align="right"
-        text={setId}
+        // Raw value while typing on the card, so `/E<n>` never lands in setId
+        text={setIdField.editing ? setId : formatSetId(setId, errata)}
         color="#fff"
         size={layout.setId.size}
         family={layout.setId.family}

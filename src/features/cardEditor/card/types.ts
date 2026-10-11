@@ -69,6 +69,8 @@ export interface RushCard {
   atk: string;
   def: string;
   setId: string;
+  /** Errata version; 0 = none. Shown as `/E<n>` after the Set ID; saved only when non-zero */
+  errata: number;
   serial: string;
   /** Copies of this card in its set (print sheets); never rendered */
   quantity: number;
