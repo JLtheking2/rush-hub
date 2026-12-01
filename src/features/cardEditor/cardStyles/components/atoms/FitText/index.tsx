@@ -55,7 +55,7 @@ export interface FitTextProps {
   /** Wheel over the focused editor; FitText stops the page from scrolling */
   onEditorWheel?: (e: WheelEvent) => void;
   /** Native input event on the editor, e.g. to autocorrect what was typed */
-  onEditorInput?: (el: EditorEl) => void;
+  onEditorInput?: (el: EditorEl, inputType?: string) => void;
   inputMode?: 'numeric' | 'text';
 }
 
@@ -70,7 +70,7 @@ interface EditorFieldProps {
   inputMode: 'numeric' | 'text';
   align: 'left' | 'right' | 'center';
   onChange: (value: string) => void;
-  onInput?: (el: EditorEl) => void;
+  onInput?: (el: EditorEl, inputType?: string) => void;
   onBlur: () => void;
   onKeyDown: (e: KeyboardEvent<EditorEl>) => void;
 }
@@ -117,7 +117,8 @@ const EditorField: FC<EditorFieldProps> = ({
     spellCheck: false,
     onBlur,
     onKeyDown,
-    onInput: (e: FormEvent<EditorEl>) => onInput?.(e.currentTarget),
+    onInput: (e: FormEvent<EditorEl>) =>
+      onInput?.(e.currentTarget, (e.nativeEvent as InputEvent).inputType),
   } as const;
 
   return multiline ? (

@@ -6,7 +6,7 @@ import TextAreaInput from '@components/inputs/TextAreaInput';
 import TextInput from '@components/inputs/TextInput';
 import { Box } from '@mui/system';
 import { FC } from 'react';
-import { circleNumbersInPlace } from '../circledNumbers';
+import { autocorrectEffectInPlace } from '../effectAutocorrect';
 import ImagesForm from '../ImagesForm';
 import AttributeSelector from './fields/AttributeSelector';
 import DeckToggle from './fields/DeckToggle';
@@ -81,9 +81,13 @@ const CardFieldsForm: FC = () => {
           label="Effect"
           slug="effect"
           minRows={4}
-          helperText="A new line starts a new paragraph · (1) becomes ①"
+          helperText='A new line starts a new paragraph · (1) becomes ①, "text" becomes 「text」'
           inputProps={{
-            onInput: e => circleNumbersInPlace(e.currentTarget),
+            onInput: e =>
+              autocorrectEffectInPlace(
+                e.currentTarget,
+                (e.nativeEvent as InputEvent).inputType,
+              ),
           }}
           value={card.effect}
           onChange={effect => setCard({ effect })}
