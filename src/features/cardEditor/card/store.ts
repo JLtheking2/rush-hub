@@ -8,11 +8,21 @@ import {
 import { parseRushCard } from './validate';
 import { RushCard, Template } from './types';
 
-/** `errata` is left out when 0, so cards without errata serialise as before */
-export const serializeCard = (card: RushCard): string => {
-  const { errata, ...rest } = card;
-  return JSON.stringify(errata ? card : rest, null, 2);
-};
+/**
+ * `errata` is left out when 0 and `rarity` when `common`, so cards without
+ * them serialise as before
+ */
+export const serializeCard = (card: RushCard): string =>
+  JSON.stringify(
+    card,
+    (key, value: unknown) => {
+      // Only top-level keys: `key` is '' for the card itself
+      if (key === 'errata' && value === 0) return undefined;
+      if (key === 'rarity' && value === 'common') return undefined;
+      return value;
+    },
+    2,
+  );
 
 export type ApplyResult = { ok: true } | { ok: false; error: string };
 

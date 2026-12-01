@@ -1,4 +1,4 @@
-import { Deck } from '@cardEditor/card/types';
+import { Deck, Rarity } from '@cardEditor/card/types';
 import { fontStacks } from '@utils/fonts';
 
 /** [left, top, width, height] in 421 × 614 units */
@@ -23,11 +23,116 @@ export const name: TextSpec = {
   family: fontStacks.name,
   dy: 9,
 };
-/** Vault/Pool cards: coloured name, outlined so it reads on light frames */
-export const deckNameStroke = { width: 3, color: '#000' };
-export const deckNameColor: Partial<Record<Deck, string>> = {
-  vault: '#fff',
-  pool: '#fee002',
+
+/**
+ * Rarity name styles, from the "S10 Proxy Template DX" PSD (Card Name › TCG).
+ * `stops` run bottom → top as [0..1 of the ink height, colour]; Photoshop
+ * aligns its gradient to the glyph bounds, so `nameInkBand` (fractions of the
+ * em box measured from the top) says where the small-caps ink really sits.
+ * Stroke / shadow sizes are the PSD's 813-px values × 0.518.
+ */
+export interface NameRarityStyle {
+  stops: [number, string][];
+  /** Outside stroke (drawn centred under the fill, so 2× the visible width) */
+  stroke?: { width: number; color: string };
+  /** Drop shadow + glow, in units */
+  shadows?: { x: number; y: number; blur: number; color: string }[];
+}
+export const nameInkBand: [number, number] = [0.22, 0.82];
+
+const animeEffects = {
+  stroke: { width: 2, color: 'rgba(0,0,0,0.54)' },
+  shadows: [
+    { x: 1, y: 1.8, blur: 0.5, color: 'rgba(0,0,0,0.48)' },
+    { x: 0, y: 0, blur: 4, color: 'rgba(0,0,0,0.33)' },
+  ],
+};
+
+/** Vault/Pool cards (Common rarity): flat white / gold name with the anime effects so it reads on light frames */
+export const nameDeckStyles: Partial<Record<Deck, NameRarityStyle>> = {
+  vault: {
+    ...animeEffects,
+    stops: [
+      [0, '#ffffff'],
+      [1, '#ffffff'],
+    ],
+  },
+  pool: {
+    ...animeEffects,
+    stops: [
+      [0, '#fee002'],
+      [1, '#fee002'],
+    ],
+  },
+};
+
+export const nameRarityStyles: Partial<Record<Rarity, NameRarityStyle>> = {
+  secret: {
+    // Not in the PSD (plain gradient there); the anime effects are added on request
+    ...animeEffects,
+    stops: [
+      [0, '#7a71a6'],
+      [1, '#a8c1e6'],
+    ],
+  },
+  red: {
+    ...animeEffects,
+    stops: [
+      [0, '#d81961'],
+      [0.217, '#b81654'],
+      [0.274, '#9e1348'],
+      [0.328, '#95093e'],
+      [0.375, '#95093e'],
+      [0.452, '#ba3264'],
+      [0.533, '#ff5e99'],
+      [0.62, '#ffa0c3'],
+      [0.689, '#ffa0c3'],
+      [0.773, '#ff5e99'],
+      [0.87, '#d81961'],
+      [1, '#b81654'],
+    ],
+  },
+  silver: {
+    ...animeEffects,
+    stops: [
+      [0, '#cecbb8'],
+      [0.217, '#b0ad9b'],
+      [0.274, '#94917e'],
+      [0.328, '#797768'],
+      [0.375, '#797768'],
+      [0.452, '#d9d9d9'],
+      [0.607, '#ffffff'],
+      [0.699, '#ffffff'],
+      [0.867, '#d6d7c7'],
+      [1, '#c9cbb6'],
+    ],
+  },
+  gold: {
+    ...animeEffects,
+    stops: [
+      [0, '#eee317'],
+      [0.217, '#dbbe15'],
+      [0.274, '#d0920c'],
+      [0.328, '#b57f0b'],
+      [0.375, '#d0920c'],
+      [0.452, '#ffff6b'],
+      [0.607, '#ffffff'],
+      [0.699, '#ffffff'],
+      [0.867, '#e5dd2d'],
+      [1, '#e3da23'],
+    ],
+  },
+};
+
+/** CSS gradient for a rarity name, stops remapped into the ink band */
+export const rarityGradientCss = (stops: NameRarityStyle['stops']): string => {
+  const [top, bottom] = nameInkBand;
+  const from = 1 - bottom;
+  const span = bottom - top;
+  const list = stops
+    .map(([p, c]) => `${c} ${((from + p * span) * 100).toFixed(2)}%`)
+    .join(', ');
+  return `linear-gradient(to top, ${list})`;
 };
 
 export const levelNumber: TextSpec = {

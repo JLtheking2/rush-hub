@@ -13,7 +13,7 @@ These are the **user's** decisions from the port (2026-09-26). Don't re-open the
 | Code | We write our own. The Neo New Card Maker (NCM) bundle was only a behaviour and measurement reference. |
 | Renderer | **DOM + `em` units** (the ephemeral-unit pattern), not canvas. |
 | Export | **Native 421 × 614 px** only. |
-| Rarity | **Not supported.** No rarity field, art foils, or silver/gold names. **Exception (2026-09-29):** a per-card **Main / Extra** toggle (all templates). Extra applies NCM's Rainbow Rare treatment minus the art wash: the full-card rainbow border overlay and a white name, outlined in black so it reads on light frames. **Update (2026-12-02):** Extra was renamed **Vault** (saved value `vault`; old `extra` still loads as `vault`), and a third **Pool** option was added: a gold border overlay (`foil/gold.png`, from the S10 Proxy Template DX PSD, `Structure > Gold > Border`) and a `#fee002` name with the same black outline. |
+| Rarity | **Not supported.** No rarity field, art foils, or silver/gold names. **Exception (2026-09-29):** a per-card **Main / Extra** toggle (all templates). Extra applies NCM's Rainbow Rare treatment minus the art wash: the full-card rainbow border overlay and a white name, outlined in black so it reads on light frames. **Update (2026-12-02):** Extra was renamed **Vault** (saved value `vault`; old `extra` still loads as `vault`), and a third **Pool** option was added: a gold border overlay (`foil/gold.png`, from the S10 Proxy Template DX PSD, `Structure > Gold > Border`) and a `#fee002` name with the same black outline. **Update (2026-12-02):** Vault/Pool names now use the anime drop-shadow treatment instead of the black outline. |
 | Rush extras | **None.** No LEGEND, no MAXIMUM, no auto-bold `[REQUIREMENT]`/`[EFFECT]`, no Spell/Trap property text. |
 | Language | **English only.** |
 | Repo | `JLtheking2/rush-hub`, public, fresh history (not a GitHub fork). |
@@ -24,7 +24,7 @@ These are the **user's** decisions from the port (2026-09-26). Don't re-open the
 
 ## Out of scope (don't build)
 
-- Rarity (art foils, silver/gold names), beyond the Vault rainbow and Pool gold borders above
+- Art foils, beyond the Vault rainbow and Pool gold borders above. (Rarity *name styles* — Secret/Red/Silver/Gold — were later added at the user's request; name only, no foil.)
 - LEGEND badge, MAXIMUM monsters, auto-bold effect labels, Spell/Trap property text
 - Non-English text and JP layout
 - Higher-than-native export resolutions

@@ -28,6 +28,9 @@ export type Attribute = typeof attributeIds[number];
 export const deckIds = ['main', 'vault', 'pool'] as const;
 export type Deck = typeof deckIds[number];
 
+export const rarityIds = ['common', 'secret', 'red', 'silver', 'gold'] as const;
+export type Rarity = typeof rarityIds[number];
+
 export const spellTrapIconIds = [
   'none',
   'continuous',
@@ -55,8 +58,10 @@ export interface RushCard {
   name: string;
   /** Monsters only; Spell/Trap force the SPELL/TRAP icon */
   attribute: Attribute;
-  /** `vault` adds the rainbow border and a white, outlined name; `pool` the gold border and a gold, outlined name */
+  /** `vault` adds the rainbow border and a white name with a drop shadow; `pool` the gold border and a gold name with a drop shadow */
   deck: Deck;
+  /** Name style only (from the S10 proxy PSD); anything but `common` overrides the Vault/Pool name colour. Saved only when not `common` */
+  rarity: Rarity;
   /** Xyz is labelled "Rank" in the form, same badge slot */
   level: number;
   /** e.g. "Dragon/Effect"; free text */

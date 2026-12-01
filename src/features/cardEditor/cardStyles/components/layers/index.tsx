@@ -112,8 +112,10 @@ export const LevelLayer: FC = () => {
 
 export const NameLayer: FC = () => {
   const { nameColor } = useTemplate();
-  const { name, deck } = useRushCardStore(state => state.card);
-  const deckColor = layout.deckNameColor[deck];
+  const { name, deck, rarity } = useRushCardStore(state => state.card);
+  // A rarity style replaces the Vault/Pool name style
+  const nameStyle =
+    layout.nameRarityStyles[rarity] ?? layout.nameDeckStyles[deck];
   const setCard = useRushCardStore(state => state.setCard);
   const field = useInlineField('name', name, v => setCard({ name: v }));
   return (
@@ -121,8 +123,18 @@ export const NameLayer: FC = () => {
       mode="line"
       text={name}
       {...field}
-      color={deckColor ?? nameColor}
-      stroke={deckColor ? layout.deckNameStroke : undefined}
+      color={
+        nameStyle
+          ? nameStyle.stops[Math.floor(nameStyle.stops.length / 2)][1]
+          : nameColor
+      }
+      gradient={
+        nameStyle && {
+          css: layout.rarityGradientCss(nameStyle.stops),
+          stroke: nameStyle.stroke,
+          shadows: nameStyle.shadows,
+        }
+      }
       size={layout.name.size}
       family={layout.name.family}
       at={layout.name.at}

@@ -42,7 +42,7 @@ The preview is linked to the form. `HotspotLayer` draws transparent `CardBox` cl
 | Attribute | 345, 22, 54, 54 | Monsters: chosen attribute, or Void for `none`. Spell/Trap: forced SPELL/TRAP icon |
 | Level badge | 24, 370, 63, 68 | Normal star, or Xyz star. None on Spell/Trap |
 | Level number | 32, 392, 45, 32 | Eurostile 28 px bold, centred, white fill, 3 px stroke (`#dc3523` Normal star, `#000` Xyz), `dy` 5 |
-| Name | 28, 4, 310, 48 | Matrix Regular Small Caps 46 px, one line, squashed, `dy` 9. White on Xyz. Vault: white, Pool: `#fee002` (`deckNameColor`), both with a 3 px black stroke (`deckNameStroke`) on every template |
+| Name | 28, 4, 310, 48 | Matrix Regular Small Caps 46 px, one line, squashed, `dy` 9. White on Xyz. Vault: white, Pool: `#fee002` (`nameDeckStyles`), both with the anime stroke/drop-shadow/glow (`animeEffects`) on every template |
 | Type line (monster) | 36, 443, 350, 30 | Stone Serif Small Caps 16 px, `dy` 0.5 |
 | Type line (Spell/Trap) | 38, 443, 330, 20 | Same font, `dy` 0.5 |
 | Brackets | left 30, top 445.5, 5 × 15 | Closing `]` placed from the measured text width |
@@ -52,7 +52,9 @@ The preview is linked to the form. `HotspotLayer` draws transparent `CardBox` cl
 | Serial | 23, 577, 133, 16 | Stone Serif 12 px, white, `dy` 2 |
 | Set ID | 264, 576, 131, 16 | Stone Serif 12 px, white, right-aligned, `dy` 2. Drawn as two right-aligned boxes split by `useSetIdGeometry()` (`layers/index.tsx`): the Set ID, and the `/E<n>` suffix at the right end (shown while errata > 0, or while it is being edited). Each is its own inline field (`setId`, `errata`); ↑/↓ and the wheel step the errata (min 0) from **either** editor, which is how errata goes 0 → 1 from the card. Typing in the `/E<n>` editor keeps only its digits. `formatSetId` is the plain-text form, used by the Set Browser |
 
-Rush cards have no copyright line, no rarity and no art foil; the only foil-like treatments are the Vault rainbow and Pool gold borders.
+Rush cards have no copyright line and no art foil; the only foil-like treatments are the Vault rainbow and Pool gold borders.
+
+**Rarity name styles** (`layout.nameRarityStyles`, from the S10 Proxy Template DX PSD, Card Name › TCG: *Secret w/ Gradient*, *Red/Silver/Gold Anime*): a non-Common rarity replaces the Vault/Pool name style. Secret (plain gradient in the PSD) also gets the anime effects, and Vault/Pool use the same effects over a flat colour (both on request). `FitText`'s `gradient` prop stacks two spans in the squash wrapper: an underlay (transparent fill, `-webkit-text-stroke` + `text-shadow` for the PSD's outside stroke, drop shadow and glow) and an overlay with `background-clip: text` and the gradient. The PSD gradient is aligned to glyph ink, so `nameInkBand` remaps stops into the small-caps ink band within the em box — tune it there. Gradient stops, stroke and shadow values were read out of the PSD effects (×0.518 for 813 → 421 px). Verified to survive PNG export (`render:cards`). While inline-editing the name, a solid stop colour is used instead.
 
 ### Type-line brackets
 

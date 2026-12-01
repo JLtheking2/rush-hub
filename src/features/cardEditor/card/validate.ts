@@ -3,11 +3,13 @@ import {
   Attribute,
   CardImage,
   Deck,
+  Rarity,
   RushCard,
   SpellTrapIcon,
   Template,
   attributeIds,
   deckIds,
+  rarityIds,
   schemaVersion,
   spellTrapIconIds,
   templateIds,
@@ -120,6 +122,12 @@ export const parseRushCard = (text: string): ParseResult => {
       return bad('deck', `expected one of ${deckIds.join(', ')}`);
     }
     card.deck = deck;
+  }
+  if (parsed.rarity !== undefined) {
+    if (!isOneOf<Rarity>(rarityIds, parsed.rarity)) {
+      return bad('rarity', `expected one of ${rarityIds.join(', ')}`);
+    }
+    card.rarity = parsed.rarity;
   }
   if (parsed.icon !== undefined) {
     if (!isOneOf<SpellTrapIcon>(spellTrapIconIds, parsed.icon)) {

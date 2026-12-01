@@ -10,6 +10,7 @@ import ImagesForm from '../ImagesForm';
 import AttributeSelector from './fields/AttributeSelector';
 import DeckToggle from './fields/DeckToggle';
 import EffectSymbols from './fields/EffectSymbols';
+import RarityToggle from './fields/RarityToggle';
 import SpellTrapIconSelector from './fields/SpellTrapIconSelector';
 import StatInput from './fields/StatInput';
 import TemplatePicker from './fields/TemplatePicker';
@@ -33,6 +34,7 @@ const CardFieldsForm: FC = () => {
         <TemplatePicker />
         {info.isMonster && <AttributeSelector />}
         <DeckToggle />
+        <RarityToggle />
       </AccordionForm>
       <ImagesForm />
       <AccordionForm slug="statsForm" header="Stats">

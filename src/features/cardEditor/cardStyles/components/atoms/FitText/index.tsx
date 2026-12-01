@@ -35,6 +35,16 @@ export interface FitTextProps {
   /** Vertical nudge in units (canvas-baseline → DOM line box) */
   dy?: number;
   stroke?: { width: number; color: string };
+  /**
+   * Line mode only: gradient-filled text (CSS `linear-gradient`) with an
+   * optional outside stroke and shadows underneath. While editing, `color` is
+   * used instead so the caret stays readable.
+   */
+  gradient?: {
+    css: string;
+    stroke?: { width: number; color: string };
+    shadows?: { x: number; y: number; blur: number; color: string }[];
+  };
   /** Swaps the text for an input/textarea with the same typography */
   editing?: boolean;
   onTextChange?: (text: string) => void;
@@ -138,6 +148,7 @@ const FitText: FC<FitTextProps> = ({
   mode,
   dy = 0,
   stroke,
+  gradient,
   editing = false,
   onTextChange,
   onDone,
@@ -208,6 +219,27 @@ const FitText: FC<FitTextProps> = ({
       }
     : undefined;
 
+  // em here is relative to this element's own font-size
+  const em = (v: number) => `${v / fit.size}em`;
+  const gradientUnder: CSSProperties | undefined = gradient && {
+    color: 'transparent',
+    ...(gradient.stroke && {
+      WebkitTextStroke: `${em(gradient.stroke.width)} ${gradient.stroke.color}`,
+    }),
+    textShadow: gradient.shadows
+      ?.map(s => `${em(s.x)} ${em(s.y)} ${em(s.blur)} ${s.color}`)
+      .join(', '),
+  };
+  const gradientOver: CSSProperties | undefined = gradient && {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    backgroundImage: gradient.css,
+    WebkitBackgroundClip: 'text',
+    backgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+  };
+
   return (
     <CardBox
       at={[at[0], at[1] + dy, width, height]}
@@ -249,11 +281,21 @@ const FitText: FC<FitTextProps> = ({
           <span
             style={{
               display: 'inline-block',
+              position: 'relative',
               transform: `scaleX(${fit.scale})`,
               transformOrigin: `${origins[align]} center`,
             }}
           >
-            {text}
+            {gradient ? (
+              <>
+                <span style={gradientUnder}>{text}</span>
+                <span style={gradientOver} aria-hidden>
+                  {text}
+                </span>
+              </>
+            ) : (
+              text
+            )}
           </span>
         ) : (
           text

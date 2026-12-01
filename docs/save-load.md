@@ -12,13 +12,14 @@ Read this when working on the `RushCard` schema, validation, the Save/Load/Save-
   template: 'normal'|'effect'|'ritual'|'fusion'|'synchro'|'xyz'|'token'|'spell'|'trap';
   name: string;
   attribute: 'dark'|'divine'|'earth'|'fire'|'light'|'water'|'wind'|'none'; // monsters only
-  deck: 'main'|'vault'|'pool'; // all templates; default 'main'. Vault = rainbow border + white outlined name; Pool = gold border + gold (#fee002) outlined name. Legacy 'extra' loads as 'vault'
+  deck: 'main'|'vault'|'pool'; // all templates; default 'main'. Vault = rainbow border + white name with drop shadow; Pool = gold border + gold (#fee002) name with drop shadow. Legacy 'extra' loads as 'vault'
   level: number;            // 0–12; Xyz shows it as "Rank"
   typeLine: string;         // free text, e.g. "Dragon/Effect"
   icon: 'none'|'continuous'|'counter'|'equip'|'field'|'quickPlay'|'ritual'; // Spell/Trap only
   effect: string;           // "\n" = paragraph break
   atk: string; def: string; // strings so "?" works
   setId: string; serial: string;
+  rarity: 'common'|'secret'|'red'|'silver'|'gold'; // default 'common' (old cards); name style only. Omitted from the saved JSON when 'common' (serializeCard)
   errata: number;           // whole number >= 0, default 0; footer prints "<setId>/E<n>" when > 0. Omitted from the saved JSON when 0 (serializeCard)
   quantity: number;         // whole number >= 1, default 1 (also when missing in old files); copies in the set, never rendered
   image: { src: string; crop?: { x, y, width, height } } | null;
@@ -72,6 +73,6 @@ Buttons: Load Directory, Load, Save, Save As, New. Uses the **File System Access
 
 ## Gotchas
 
-- MUI inputs have ids `#<slug>-input`: `cardName level typeLine attribute stIcon effect atk def setId serial`; template chips are `[data-template=<id>]`; the Main/Vault/Pool toggle is `#deck-input button[value=main|vault|pool]`.
+- MUI inputs have ids `#<slug>-input`: `cardName level typeLine attribute stIcon effect atk def setId serial`; template chips are `[data-template=<id>]`; the Main/Vault/Pool toggle is `#deck-input button[value=main|vault|pool]`; Rarity is `#rarity-input button[value=common|secret|red|silver|gold]`.
 - Data files (`templates.ts`, `defaults.ts`) import siblings directly, never through the `card/index.ts` barrel.
 - Lint: the airbnb config forbids `for…of` and the global `isFinite`.
