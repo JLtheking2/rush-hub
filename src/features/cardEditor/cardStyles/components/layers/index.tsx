@@ -9,6 +9,7 @@ import {
   templates,
 } from '@cardEditor/card/templates';
 import { useRushCardStore } from '@cardEditor/card/store';
+import { circleNumbersInPlace } from '@cardEditor/editor/circledNumbers';
 import CroppedImg from '@components/CroppedImg';
 import useFontsReady from '@hooks/useFontsReady';
 import withBasePath from '@utils/withBasePath';
@@ -233,6 +234,7 @@ export const EffectLayer: FC = () => {
       mode="block"
       text={effect}
       {...field}
+      onEditorInput={circleNumbersInPlace}
       size={layout.effect.size}
       at={layout.effect.at}
       dy={italic ? layout.flavorDy : layout.effect.dy}

@@ -2,6 +2,7 @@ import useFontsReady from '@hooks/useFontsReady';
 import {
   CSSProperties,
   FC,
+  FormEvent,
   KeyboardEvent,
   MutableRefObject,
   useEffect,
@@ -53,6 +54,8 @@ export interface FitTextProps {
   onEditorKeyDown?: (e: KeyboardEvent<EditorEl>) => void;
   /** Wheel over the focused editor; FitText stops the page from scrolling */
   onEditorWheel?: (e: WheelEvent) => void;
+  /** Native input event on the editor, e.g. to autocorrect what was typed */
+  onEditorInput?: (el: EditorEl) => void;
   inputMode?: 'numeric' | 'text';
 }
 
@@ -67,6 +70,7 @@ interface EditorFieldProps {
   inputMode: 'numeric' | 'text';
   align: 'left' | 'right' | 'center';
   onChange: (value: string) => void;
+  onInput?: (el: EditorEl) => void;
   onBlur: () => void;
   onKeyDown: (e: KeyboardEvent<EditorEl>) => void;
 }
@@ -79,6 +83,7 @@ const EditorField: FC<EditorFieldProps> = ({
   inputMode,
   align,
   onChange,
+  onInput,
   onBlur,
   onKeyDown,
 }) => {
@@ -112,6 +117,7 @@ const EditorField: FC<EditorFieldProps> = ({
     spellCheck: false,
     onBlur,
     onKeyDown,
+    onInput: (e: FormEvent<EditorEl>) => onInput?.(e.currentTarget),
   } as const;
 
   return multiline ? (
@@ -154,6 +160,7 @@ const FitText: FC<FitTextProps> = ({
   onDone,
   onEditorKeyDown,
   onEditorWheel,
+  onEditorInput,
   inputMode = 'text',
 }) => {
   const fontsReady = useFontsReady();
@@ -274,6 +281,7 @@ const FitText: FC<FitTextProps> = ({
             inputMode={inputMode}
             align={align}
             onChange={v => onTextChange?.(v)}
+            onInput={onEditorInput}
             onBlur={() => onDone?.(false)}
             onKeyDown={handleKeyDown}
           />
