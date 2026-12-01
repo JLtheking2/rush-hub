@@ -31,8 +31,11 @@ const DeckToggle: FC = () => {
         <ToggleButton value="main" sx={{ textTransform: 'none' }}>
           Main
         </ToggleButton>
-        <ToggleButton value="extra" sx={{ textTransform: 'none' }}>
-          Extra
+        <ToggleButton value="vault" sx={{ textTransform: 'none' }}>
+          Vault
+        </ToggleButton>
+        <ToggleButton value="pool" sx={{ textTransform: 'none' }}>
+          Pool
         </ToggleButton>
       </ToggleButtonGroup>
     </div>

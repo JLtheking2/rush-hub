@@ -2,7 +2,7 @@ import { CardImage } from '@cardEditor/card/types';
 import {
   attributes,
   bracketIcons,
-  rainbowBorder,
+  deckBorders,
   spellTrapAttributeIcons,
   spellTrapIcons,
   starIcons,
@@ -113,7 +113,7 @@ export const LevelLayer: FC = () => {
 export const NameLayer: FC = () => {
   const { nameColor } = useTemplate();
   const { name, deck } = useRushCardStore(state => state.card);
-  const extra = deck === 'extra';
+  const deckColor = layout.deckNameColor[deck];
   const setCard = useRushCardStore(state => state.setCard);
   const field = useInlineField('name', name, v => setCard({ name: v }));
   return (
@@ -121,8 +121,8 @@ export const NameLayer: FC = () => {
       mode="line"
       text={name}
       {...field}
-      color={extra ? '#fff' : nameColor}
-      stroke={extra ? layout.extraNameStroke : undefined}
+      color={deckColor ?? nameColor}
+      stroke={deckColor ? layout.deckNameStroke : undefined}
       size={layout.name.size}
       family={layout.name.family}
       at={layout.name.at}
@@ -354,8 +354,9 @@ export const FooterLayer: FC = () => {
 };
 
 /** Drawn over everything: tints the outer edge of the frame */
-export const RainbowBorderLayer: FC = () => {
+export const DeckBorderLayer: FC = () => {
   const deck = useRushCardStore(state => state.card.deck);
-  if (deck !== 'extra') return null;
-  return <DisplayImg src={withBasePath(rainbowBorder)} />;
+  const border = deckBorders[deck];
+  if (!border) return null;
+  return <DisplayImg src={withBasePath(border)} />;
 };

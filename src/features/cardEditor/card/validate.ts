@@ -114,10 +114,12 @@ export const parseRushCard = (text: string): ParseResult => {
     card.attribute = parsed.attribute;
   }
   if (parsed.deck !== undefined) {
-    if (!isOneOf<Deck>(deckIds, parsed.deck)) {
+    // 'extra' was renamed 'vault'; keep older saved cards loading
+    const deck: unknown = parsed.deck === 'extra' ? 'vault' : parsed.deck;
+    if (!isOneOf<Deck>(deckIds, deck)) {
       return bad('deck', `expected one of ${deckIds.join(', ')}`);
     }
-    card.deck = parsed.deck;
+    card.deck = deck;
   }
   if (parsed.icon !== undefined) {
     if (!isOneOf<SpellTrapIcon>(spellTrapIconIds, parsed.icon)) {

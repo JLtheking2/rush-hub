@@ -12,7 +12,7 @@ Read this when working on the `RushCard` schema, validation, the Save/Load/Save-
   template: 'normal'|'effect'|'ritual'|'fusion'|'synchro'|'xyz'|'token'|'spell'|'trap';
   name: string;
   attribute: 'dark'|'divine'|'earth'|'fire'|'light'|'water'|'wind'|'none'; // monsters only
-  deck: 'main'|'extra';     // all templates; default 'main'. Extra = rainbow border + white outlined name
+  deck: 'main'|'vault'|'pool'; // all templates; default 'main'. Vault = rainbow border + white outlined name; Pool = gold border + gold (#fee002) outlined name. Legacy 'extra' loads as 'vault'
   level: number;            // 0–12; Xyz shows it as "Rank"
   typeLine: string;         // free text, e.g. "Dragon/Effect"
   icon: 'none'|'continuous'|'counter'|'equip'|'field'|'quickPlay'|'ritual'; // Spell/Trap only
@@ -54,7 +54,7 @@ Buttons: Load Directory, Load, Save, Save As, New. Uses the **File System Access
 - `writeCardPng` never throws (a timeout or declined permission must not block the JSON write); `writeCardJson` deliberately does.
 - Browsers without the API fall back to a hidden `<input type="file">` for Load. (Note the creator page has **two** file inputs: this fallback, and `#imgUpload-input` for art — target by id in scripts.)
 - Load/New with unsaved changes opens `UnsavedChangesDialog`.
-- **New's Set ID** is the next free one in the current set: `incrementCardNumber` (`utils.ts`) applied to the highest Set ID in the set, not the card on screen. The set is `ImportExport`'s `newSource`: the folder of the last opened/saved file (re-read with `listFolderCards` on every New). It survives New, so pressing New twice gives the same ID until that card is saved. Load Directory sets it to the loaded folder itself, so New works before any card is opened; opening a card then narrows it to that card's folder. With no set, an empty one, or a read failure, New falls back to incrementing the card on screen. New keeps the template and serial, and a new Set ID starting with `E` (the Extra Deck convention, e.g. `E-017`) sets the deck to Extra; anything else gives Main.
+- **New's Set ID** is the next free one in the current set: `incrementCardNumber` (`utils.ts`) applied to the highest Set ID in the set, not the card on screen. The set is `ImportExport`'s `newSource`: the folder of the last opened/saved file (re-read with `listFolderCards` on every New). It survives New, so pressing New twice gives the same ID until that card is saved. Load Directory sets it to the loaded folder itself, so New works before any card is opened; opening a card then narrows it to that card's folder. With no set, an empty one, or a read failure, New falls back to incrementing the card on screen. New keeps the template and serial, and a new Set ID starting with `V` (the Vault convention, e.g. `V-017`) sets the deck to Vault, `P` (e.g. `P-017`) to Pool; anything else gives Main.
 - Suggested filenames: `getSuggestedCardFileName(name, setId, ext)` → `<Set ID> - <Name>.<ext>`, illegal characters (`\ / : * ? " < > |`, so `RD/SMP-EN001` → `RD-SMP-EN001`) turned into `-`; fallback `Rush Hub`.
 - `Save` with no file handle behaves like Save As.
 
@@ -72,6 +72,6 @@ Buttons: Load Directory, Load, Save, Save As, New. Uses the **File System Access
 
 ## Gotchas
 
-- MUI inputs have ids `#<slug>-input`: `cardName level typeLine attribute stIcon effect atk def setId serial`; template chips are `[data-template=<id>]`; the Main/Extra toggle is `#deck-input button[value=main|extra]`.
+- MUI inputs have ids `#<slug>-input`: `cardName level typeLine attribute stIcon effect atk def setId serial`; template chips are `[data-template=<id>]`; the Main/Vault/Pool toggle is `#deck-input button[value=main|vault|pool]`.
 - Data files (`templates.ts`, `defaults.ts`) import siblings directly, never through the `card/index.ts` barrel.
 - Lint: the airbnb config forbids `for…of` and the global `isFinite`.

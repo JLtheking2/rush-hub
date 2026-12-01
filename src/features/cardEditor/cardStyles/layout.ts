@@ -1,3 +1,4 @@
+import { Deck } from '@cardEditor/card/types';
 import { fontStacks } from '@utils/fonts';
 
 /** [left, top, width, height] in 421 × 614 units */
@@ -22,8 +23,12 @@ export const name: TextSpec = {
   family: fontStacks.name,
   dy: 9,
 };
-/** Extra cards: white name, outlined so it reads on light frames */
-export const extraNameStroke = { width: 3, color: '#000' };
+/** Vault/Pool cards: coloured name, outlined so it reads on light frames */
+export const deckNameStroke = { width: 3, color: '#000' };
+export const deckNameColor: Partial<Record<Deck, string>> = {
+  vault: '#fff',
+  pool: '#fee002',
+};
 
 export const levelNumber: TextSpec = {
   at: [32, 392, 45, 32],

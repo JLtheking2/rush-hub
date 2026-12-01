@@ -9,12 +9,12 @@ import shallow from 'zustand/shallow';
 import {
   ArtLayer,
   AttributeLayer,
+  DeckBorderLayer,
   EffectLayer,
   FooterLayer,
   FrameLayer,
   LevelLayer,
   NameLayer,
-  RainbowBorderLayer,
   StatsLayer,
   TypeLineLayer,
 } from '../layers';
@@ -58,7 +58,7 @@ const CardDisplay: FC = () => {
         <EffectLayer />
         <StatsLayer />
         <FooterLayer />
-        <RainbowBorderLayer />
+        <DeckBorderLayer />
         <HotspotLayer />
       </CardContent>
     </CardContainer>

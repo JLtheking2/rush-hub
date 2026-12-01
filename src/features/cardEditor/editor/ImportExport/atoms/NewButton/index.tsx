@@ -43,8 +43,12 @@ const NewButton: FC<Props> = ({ setFileHandle, newSource }) => {
       template: card.template,
       setId,
       serial: card.serial,
-      // Set ID convention: an "E" prefix (e.g. E-015) marks an Extra Deck card
-      deck: setId.startsWith('E') ? 'extra' : 'main',
+      // Set ID convention: a "V" prefix (e.g. V-015) marks a Vault card, "P" a Pool card
+      deck: setId.startsWith('V')
+        ? 'vault'
+        : setId.startsWith('P')
+        ? 'pool'
+        : 'main',
     });
     setFileHandle(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });

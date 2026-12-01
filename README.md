@@ -5,7 +5,7 @@ A web tool for making custom **Yu-Gi-Oh! Rush Duel** style cards, with a Set Bro
 ## Features
 
 - **Card creator** (`/creator`) with all nine Rush Duel templates: Normal, Effect, Ritual, Fusion, Synchro, Xyz, Token, Spell, Trap
-- Editor form: template picker, name, attribute, Main/Extra deck toggle (Extra adds a rainbow border and a white outlined name), effect text, level/rank, ATK/DEF, type line (auto-filled for Spell/Trap from the property icon), Spell/Trap property icon, set ID, set name, and art upload / web search with a 376:380 crop
+- Editor form: template picker, name, attribute, Main/Vault/Pool deck toggle (Vault adds a rainbow border and a white outlined name; Pool a gold border and a gold outlined name), effect text, level/rank, ATK/DEF, type line (auto-filled for Spell/Trap from the property icon), Spell/Trap property icon, set ID, set name, and art upload / web search with a 376:380 crop
 - **Interactive preview**: click the card to jump to its form field (attribute and property icon open their dropdowns), click text to edit it right on the card (Level/ATK/DEF also step with ↑/↓ and the wheel), right-click the art to paste an image from the clipboard, and right-click ATK/DEF to paste stats like `2650/2800` (or a Google Sheets row) from the clipboard
 - **Yugipedia lookup** under Name: a link to the card's page, and **Autofill** to fill template, attribute, level, ATK/DEF, type line, icon and text from its Master Rules entry (falls back to the Yu-Gi-Oh! Fandom wiki when Yugipedia is down or lacks the card)
 - Native **421 × 614 px** PNG export (the 59 × 86 mm card ratio)
@@ -15,7 +15,7 @@ A web tool for making custom **Yu-Gi-Oh! Rush Duel** style cards, with a Set Bro
 - **Errata Version** (Info section): default 0 (no effect). When above 0 the Set ID prints as `M-110/E1`, and the Set Browser (and its print sheets) gets an **All / E1 / E2…** filter to show or print one errata wave.
 - **Print sheets** (`/sets/print?set=<SetId>`): 3×3 cards per A4 page at 59 × 86 mm, with cut marks; each card is printed Set Quantity times. Custom sheets: `/sets/print?cards=<SetId>/<cardId>*<copies>,...` (see [`docs/set-browser.md`](docs/set-browser.md))
 
-Not supported, by design: rarity/art foils (beyond the Extra-deck rainbow border), LEGEND/MAXIMUM, non-English text. See [`docs/decisions.md`](docs/decisions.md).
+Not supported, by design: rarity/art foils (beyond the Vault rainbow and Pool gold borders), LEGEND/MAXIMUM, non-English text. See [`docs/decisions.md`](docs/decisions.md).
 
 ## Development
 

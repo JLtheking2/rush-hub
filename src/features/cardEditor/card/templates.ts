@@ -1,5 +1,6 @@
 import {
   Attribute,
+  Deck,
   SpellTrapIcon,
   Template,
   attributeIds,
@@ -181,8 +182,11 @@ export const bracketIcons = {
   rightWhite: '/assets/rush/icons/rightbracketwhite.png',
 };
 
-/** Full-card overlay for Extra cards (NCM's Rainbow Rare border) */
-export const rainbowBorder = '/assets/rush/foil/rainbow.png';
+/** Full-card border overlays: Vault = NCM's Rainbow Rare, Pool = gold */
+export const deckBorders: Partial<Record<Deck, string>> = {
+  vault: '/assets/rush/foil/rainbow.png',
+  pool: '/assets/rush/foil/gold.png',
+};
 
 /**
  * The type line a template autofills: monsters use their default; Spell/Trap
