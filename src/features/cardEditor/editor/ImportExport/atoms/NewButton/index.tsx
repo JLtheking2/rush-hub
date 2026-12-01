@@ -43,6 +43,7 @@ const NewButton: FC<Props> = ({ setFileHandle, newSource }) => {
       template: card.template,
       setId,
       serial: card.serial,
+      rarity: card.rarity,
       // Set ID convention: a "V" prefix (e.g. V-015) marks a Vault card, "P" a Pool card
       deck: setId.startsWith('V')
         ? 'vault'
