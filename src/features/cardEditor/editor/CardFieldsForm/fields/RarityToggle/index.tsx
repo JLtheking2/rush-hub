@@ -4,12 +4,21 @@ import Label from '@components/inputs/Label';
 import { ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { FC, MouseEvent, useCallback } from 'react';
 
-const options: { value: Rarity; label: string }[] = [
-  { value: 'common', label: 'Common' },
-  { value: 'secret', label: 'Secret' },
-  { value: 'red', label: 'Red' },
-  { value: 'silver', label: 'Silver' },
-  { value: 'gold', label: 'Gold' },
+type Option = { value: Rarity; label: string };
+
+// Two rows sharing one value: exactly one button is selected across both
+const rows: Option[][] = [
+  [
+    { value: 'common', label: 'Common' },
+    { value: 'secret', label: 'Secret' },
+    { value: 'platinum', label: 'Platinum' },
+    { value: 'ultra', label: 'Ultra' },
+  ],
+  [
+    { value: 'silver', label: 'Silver' },
+    { value: 'gold', label: 'Gold' },
+    { value: 'red', label: 'Red' },
+  ],
 ];
 
 const RarityToggle: FC = () => {
@@ -25,27 +34,31 @@ const RarityToggle: FC = () => {
   );
 
   return (
-    <div>
+    <div id="rarity-input">
       <Label slug="rarity">Rarity</Label>
-      <ToggleButtonGroup
-        id="rarity-input"
-        aria-label="Rarity"
-        value={rarity}
-        exclusive
-        fullWidth
-        size="small"
-        onChange={handleChange}
-      >
-        {options.map(({ value, label }) => (
-          <ToggleButton
-            key={value}
-            value={value}
-            sx={{ textTransform: 'none', px: 0.5 }}
-          >
-            {label}
-          </ToggleButton>
-        ))}
-      </ToggleButtonGroup>
+      {rows.map(row => (
+        <ToggleButtonGroup
+          key={row[0].value}
+          aria-label="Rarity"
+          // A row not holding the selection shows nothing selected
+          value={row.some(o => o.value === rarity) ? rarity : null}
+          exclusive
+          fullWidth
+          size="small"
+          onChange={handleChange}
+          sx={{ mb: 0.5 }}
+        >
+          {row.map(({ value, label }) => (
+            <ToggleButton
+              key={value}
+              value={value}
+              sx={{ textTransform: 'none', px: 0.5 }}
+            >
+              {label}
+            </ToggleButton>
+          ))}
+        </ToggleButtonGroup>
+      ))}
     </div>
   );
 };

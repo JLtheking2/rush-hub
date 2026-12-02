@@ -28,7 +28,15 @@ export type Attribute = typeof attributeIds[number];
 export const deckIds = ['main', 'vault', 'pool'] as const;
 export type Deck = typeof deckIds[number];
 
-export const rarityIds = ['common', 'secret', 'red', 'silver', 'gold'] as const;
+export const rarityIds = [
+  'common',
+  'secret',
+  'red',
+  'silver',
+  'gold',
+  'ultra',
+  'platinum',
+] as const;
 export type Rarity = typeof rarityIds[number];
 
 export const spellTrapIconIds = [

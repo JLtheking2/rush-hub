@@ -4,7 +4,7 @@ Guidance for Claude Code in this repository.
 
 ## Project
 
-rush-hub is a Yu-Gi-Oh! **Rush Duel** card maker, derived from pokeoh-hub (itself a fork of pokecardmaker.net). Rush style only; English only; no art foils; two per-card exceptions: the Main/Vault/Pool deck toggle (Vault adds NCM's Rainbow Rare border and a white name with a drop shadow, Pool a gold border and a gold name with a drop shadow) and a Rarity name style (Common/Secret/Red/Silver/Gold, from the S10 proxy PSD; overrides the Vault/Pool name colour, name only, no foil). Nine templates: Normal, Effect, Ritual, Fusion, Synchro, Xyz, Token, Spell, Trap. Cards are 421 × 614 px (59 × 86 mm). Live at <https://jltheking2.github.io/rush-hub/>.
+rush-hub is a Yu-Gi-Oh! **Rush Duel** card maker, derived from pokeoh-hub (itself a fork of pokecardmaker.net). Rush style only; English only; no art foils; two per-card exceptions: the Main/Vault/Pool deck toggle (Vault adds NCM's Rainbow Rare border and a white name with a drop shadow, Pool a gold border and a gold name with a drop shadow) and a Rarity name style (Common/Secret/Platinum/Ultra/Silver/Gold/Red, from the S10/S11 proxy PSDs; Pool's name uses the Ultra look; overrides the Vault/Pool name colour, name only, no foil). Nine templates: Normal, Effect, Ritual, Fusion, Synchro, Xyz, Token, Spell, Trap. Cards are 421 × 614 px (59 × 86 mm). Live at <https://jltheking2.github.io/rush-hub/>.
 
 The scope decisions (what was deliberately left out, licensing risk, deferred rounded corners) are in [`docs/decisions.md`](docs/decisions.md) — **don't re-open them without asking the user.**
 

@@ -125,17 +125,23 @@ export const NameLayer: FC = () => {
       text={name}
       {...field}
       color={
-        nameStyle
-          ? nameStyle.stops[Math.floor(nameStyle.stops.length / 2)][1]
-          : nameColor
+        // Solid colour for inline editing
+        !nameStyle
+          ? nameColor
+          : nameStyle.kind === 'layered'
+          ? nameStyle.fill
+          : nameStyle.stops[Math.floor(nameStyle.stops.length / 2)][1]
       }
       gradient={
-        nameStyle && {
-          css: layout.rarityGradientCss(nameStyle.stops),
-          stroke: nameStyle.stroke,
-          shadows: nameStyle.shadows,
-        }
+        nameStyle?.kind === 'gradient'
+          ? {
+              css: layout.rarityGradientCss(nameStyle.stops),
+              stroke: nameStyle.stroke,
+              shadows: nameStyle.shadows,
+            }
+          : undefined
       }
+      layered={nameStyle?.kind === 'layered' ? nameStyle : undefined}
       size={layout.name.size}
       family={layout.name.family}
       at={layout.name.at}

@@ -19,7 +19,7 @@ Read this when working on the `RushCard` schema, validation, the Save/Load/Save-
   effect: string;           // "\n" = paragraph break
   atk: string; def: string; // strings so "?" works
   setId: string; serial: string;
-  rarity: 'common'|'secret'|'red'|'silver'|'gold'; // default 'common' (old cards); name style only. Omitted from the saved JSON when 'common' (serializeCard)
+  rarity: 'common'|'secret'|'red'|'silver'|'gold'|'ultra'|'platinum'; // default 'common' (old cards); name style only. Omitted from the saved JSON when 'common' (serializeCard)
   errata: number;           // whole number >= 0, default 0; footer prints "<setId>/E<n>" when > 0. Omitted from the saved JSON when 0 (serializeCard)
   quantity: number;         // whole number >= 1, default 1 (also when missing in old files); copies in the set, never rendered
   image: { src: string; crop?: { x, y, width, height } } | null;
@@ -73,6 +73,6 @@ Buttons: Load Directory, Load, Save, Save As, New. Uses the **File System Access
 
 ## Gotchas
 
-- MUI inputs have ids `#<slug>-input`: `cardName level typeLine attribute stIcon effect atk def setId serial`; template chips are `[data-template=<id>]`; the Main/Vault/Pool toggle is `#deck-input button[value=main|vault|pool]`; Rarity is `#rarity-input button[value=common|secret|red|silver|gold]`.
+- MUI inputs have ids `#<slug>-input`: `cardName level typeLine attribute stIcon effect atk def setId serial`; template chips are `[data-template=<id>]`; the Main/Vault/Pool toggle is `#deck-input button[value=main|vault|pool]`; Rarity is `#rarity-input button[value=common|secret|platinum|ultra|silver|gold|red]` (two button rows, one shared selection).
 - Data files (`templates.ts`, `defaults.ts`) import siblings directly, never through the `card/index.ts` barrel.
 - Lint: the airbnb config forbids `for…of` and the global `isFinite`.

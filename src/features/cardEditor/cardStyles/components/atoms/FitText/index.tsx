@@ -1,16 +1,18 @@
 import useFontsReady from '@hooks/useFontsReady';
+import withBasePath from '@utils/withBasePath';
 import {
   CSSProperties,
   FC,
   FormEvent,
   KeyboardEvent,
   MutableRefObject,
+  ReactNode,
   useEffect,
   useRef,
   useState,
 } from 'react';
 import { useIsomorphicLayoutEffect } from 'react-use';
-import { Rect } from '../../../layout';
+import { NameLayeredStyle, Rect, shatterTile } from '../../../layout';
 import { fitsHeight, measureWidth } from '../../../utils/measureText';
 import { u } from '../../../units';
 import CardBox from '../CardBox';
@@ -46,6 +48,11 @@ export interface FitTextProps {
     stroke?: { width: number; color: string };
     shadows?: { x: number; y: number; blur: number; color: string }[];
   };
+  /**
+   * Line mode only: a Photoshop-style effect stack (blended pattern + colour
+   * overlay + inner-shadow rim) over a `color` fill. Edited as a solid colour.
+   */
+  layered?: NameLayeredStyle;
   /** Swaps the text for an input/textarea with the same typography */
   editing?: boolean;
   onTextChange?: (text: string) => void;
@@ -143,6 +150,166 @@ const EditorField: FC<EditorFieldProps> = ({
   );
 };
 
+interface LayeredNameProps {
+  layered: NameLayeredStyle;
+  text: string;
+  /** Fitted font size in units, for em conversions */
+  fitSize: number;
+  /** The name box in units; the rim filter is expressed as fractions of it */
+  box: [number, number];
+  squash: (children: ReactNode, style?: CSSProperties) => ReactNode;
+}
+
+const LayeredName: FC<LayeredNameProps> = ({
+  layered,
+  text,
+  fitSize,
+  box: [boxW, boxH],
+  squash,
+}) => {
+  const { id, pattern, overlay, rim, stroke, shadows } = layered;
+  const em = (v: number) => `${v / fitSize}em`;
+  const filterId = `name-rim-${id}`;
+  const clipped: CSSProperties = {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    WebkitTextFillColor: 'transparent',
+    WebkitBackgroundClip: 'text',
+    backgroundClip: 'text',
+  };
+  // Light from `angle` (0° = right, 90° = up) → the shadow falls the other way
+  const rad = rim ? (rim.angle * Math.PI) / 180 : 0;
+
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width: '100%',
+        height: '100%',
+        isolation: 'isolate',
+      }}
+    >
+      {rim && (
+        <svg
+          width="0"
+          height="0"
+          style={{ position: 'absolute' }}
+          aria-hidden
+          focusable="false"
+        >
+          <defs>
+            {/* Fractions of the name box, so it scales with the preview and exports identically */}
+            <filter
+              id={filterId}
+              x="-10%"
+              y="-10%"
+              width="120%"
+              height="120%"
+              primitiveUnits="objectBoundingBox"
+              colorInterpolationFilters="sRGB"
+            >
+              <feComponentTransfer in="SourceAlpha" result="outside">
+                <feFuncA type="table" tableValues="1 0" />
+              </feComponentTransfer>
+              <feOffset
+                in="outside"
+                dx={(-rim.distance * Math.cos(rad)) / boxW}
+                dy={(rim.distance * Math.sin(rad)) / boxH}
+                result="shifted"
+              />
+              <feGaussianBlur
+                in="shifted"
+                stdDeviation={`${rim.size / 2 / boxW} ${rim.size / 2 / boxH}`}
+                result="soft"
+              />
+              <feComposite
+                in="soft"
+                in2="SourceAlpha"
+                operator="in"
+                result="rim"
+              />
+              <feFlood floodColor={rim.color} floodOpacity={rim.opacity} />
+              <feComposite in2="rim" operator="in" />
+            </filter>
+          </defs>
+        </svg>
+      )}
+      {squash(
+        <>
+          {(stroke || shadows) && (
+            <span
+              aria-hidden
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                color: 'transparent',
+                ...(stroke && {
+                  WebkitTextStroke: `${em(stroke.width)} ${stroke.color}`,
+                }),
+                textShadow: shadows
+                  ?.map(s => `${em(s.x)} ${em(s.y)} ${em(s.blur)} ${s.color}`)
+                  .join(', '),
+              }}
+            >
+              {text}
+            </span>
+          )}
+          <span style={{ position: 'relative' }}>{text}</span>
+          {pattern && (
+            <span
+              aria-hidden
+              style={{
+                ...clipped,
+                backgroundImage: `url(${withBasePath(
+                  `/assets/rush/foil/${
+                    pattern.inverted ? 'shatter-inverted' : 'shatter'
+                  }.png`,
+                )})`,
+                backgroundSize: `${em(shatterTile.w)} ${em(shatterTile.h)}`,
+                mixBlendMode: pattern.blend,
+                opacity: pattern.opacity,
+              }}
+            >
+              {text}
+            </span>
+          )}
+          {overlay && (
+            <span
+              aria-hidden
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                color: overlay.color,
+                mixBlendMode: overlay.blend ?? 'overlay',
+                opacity: overlay.opacity,
+              }}
+            >
+              {text}
+            </span>
+          )}
+        </>,
+      )}
+      {rim && (
+        <div
+          aria-hidden
+          style={{
+            position: 'absolute',
+            inset: 0,
+            filter: `url(#${filterId})`,
+            // Photoshop's Linear Dodge
+            mixBlendMode: 'plus-lighter' as CSSProperties['mixBlendMode'],
+          }}
+        >
+          {squash(text, { color: '#000' })}
+        </div>
+      )}
+    </div>
+  );
+};
+
 const FitText: FC<FitTextProps> = ({
   at,
   text,
@@ -156,6 +323,7 @@ const FitText: FC<FitTextProps> = ({
   dy = 0,
   stroke,
   gradient,
+  layered,
   editing = false,
   onTextChange,
   onDone,
@@ -248,6 +416,21 @@ const FitText: FC<FitTextProps> = ({
     WebkitTextFillColor: 'transparent',
   };
 
+  // Line mode: the text is squashed horizontally to fit the width
+  const squash = (children: ReactNode, style?: CSSProperties) => (
+    <span
+      style={{
+        display: 'inline-block',
+        position: 'relative',
+        transform: `scaleX(${fit.scale})`,
+        transformOrigin: `${origins[align]} center`,
+        ...style,
+      }}
+    >
+      {children}
+    </span>
+  );
+
   return (
     <CardBox
       at={[at[0], at[1] + dy, width, height]}
@@ -287,25 +470,28 @@ const FitText: FC<FitTextProps> = ({
             onKeyDown={handleKeyDown}
           />
         ) : mode === 'line' ? (
-          <span
-            style={{
-              display: 'inline-block',
-              position: 'relative',
-              transform: `scaleX(${fit.scale})`,
-              transformOrigin: `${origins[align]} center`,
-            }}
-          >
-            {gradient ? (
-              <>
-                <span style={gradientUnder}>{text}</span>
-                <span style={gradientOver} aria-hidden>
-                  {text}
-                </span>
-              </>
-            ) : (
-              text
-            )}
-          </span>
+          layered ? (
+            <LayeredName
+              layered={layered}
+              text={text}
+              fitSize={fit.size}
+              box={[width, height]}
+              squash={squash}
+            />
+          ) : (
+            squash(
+              gradient ? (
+                <>
+                  <span style={gradientUnder}>{text}</span>
+                  <span style={gradientOver} aria-hidden>
+                    {text}
+                  </span>
+                </>
+              ) : (
+                text
+              ),
+            )
+          )
         ) : (
           text
         )}
