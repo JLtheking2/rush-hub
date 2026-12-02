@@ -10,14 +10,14 @@ type Option = { value: Rarity; label: string };
 const rows: Option[][] = [
   [
     { value: 'common', label: 'Common' },
-    { value: 'secret', label: 'Secret' },
-    { value: 'platinum', label: 'Platinum' },
-    { value: 'ultra', label: 'Ultra' },
-  ],
-  [
     { value: 'silver', label: 'Silver' },
     { value: 'gold', label: 'Gold' },
     { value: 'red', label: 'Red' },
+  ],
+  [
+    { value: 'secret', label: 'Secret' },
+    { value: 'platinum', label: 'Platinum' },
+    { value: 'ultra', label: 'Ultra' },
   ],
 ];
 

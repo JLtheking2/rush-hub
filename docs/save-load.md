@@ -73,6 +73,6 @@ Buttons: Load Directory, Load, Save, Save As, New. Uses the **File System Access
 
 ## Gotchas
 
-- MUI inputs have ids `#<slug>-input`: `cardName level typeLine attribute stIcon effect atk def setId serial`; template chips are `[data-template=<id>]`; the Main/Vault/Pool toggle is `#deck-input button[value=main|vault|pool]`; Rarity is `#rarity-input button[value=common|secret|platinum|ultra|silver|gold|red]` (two button rows, one shared selection).
+- MUI inputs have ids `#<slug>-input`: `cardName level typeLine attribute stIcon effect atk def setId serial`; template chips are `[data-template=<id>]`; the Main/Vault/Pool toggle is `#deck-input button[value=main|vault|pool]`; Rarity is `#rarity-input button[value=common|silver|gold|red|secret|platinum|ultra]` (two button rows, one shared selection).
 - Data files (`templates.ts`, `defaults.ts`) import siblings directly, never through the `card/index.ts` barrel.
 - Lint: the airbnb config forbids `for…of` and the global `isFinite`.

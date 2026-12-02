@@ -1,10 +1,11 @@
 /**
- * `(12)` → group 1, `"text"` → group 2, `--` and a lone-word `x` → whole
+ * `(12)` → group 1, `"text"` or `“text”` → group 2 (swallowing any spaces or
+ * tabs around it, since 「」 must not touch whitespace on the card), `--` and a lone-word `x` → whole
  * match. `x` only counts once the next character ends the word, so typing
  * "xyz" is left alone.
  */
 const PATTERN =
-  /\((\d{1,2})\)|"([^"\n]+)"|--|(?<![\p{L}\p{N}_])x(?=[^\p{L}\p{N}_])/gu;
+  /\((\d{1,2})\)|[ \t]*["“]([^"“”\n]+)["”][ \t]*|--|(?<![\p{L}\p{N}_])x(?=[^\p{L}\p{N}_])/gu;
 
 /** 1–20 → ①–⑳, 21–35 → ㉑–㉟, 36–50 → ㊱–㊿; anything else has no symbol */
 const circled = (n: number): string | undefined => {
